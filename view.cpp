@@ -1,4 +1,4 @@
-﻿#include "view.h"
+#include "view.h"
 
 void DrawChessBoard(int size)
 {
@@ -26,7 +26,7 @@ void PrintCell(int i, int j, int player)
     int bg = ((i + j) % 2 == 0) ? 15 : 7;
 
     // Trung tâm ô (ngang giữa 4 ký tự, dọc giữa 2 hàng)
-    int cellCenterX = LEFT + 4 * j + 0;
+    int cellCenterX = LEFT + 4 * j + 2;
     int cellCenterY = TOP + 2 * i + 1; // hàng trên (2 dòng, 0 và +1)
 
     if (player == -1)
@@ -59,21 +59,33 @@ void DrawPlayerInfo(bool turn)
 
     // X
     GotoXY(infoX, infoY + 4);
-    SetColor(12, 0);
+    // Clear the entire line to avoid leftover artifacts
+    SetColor(15, 0);
+    cout << "                              ";
+    GotoXY(infoX, infoY + 4);
+    // White background, red text for X label
+    SetColor(15, 12);
     cout << "[X] Nguoi choi X (Do)";
     if (turn)
     {
-        SetColor(10, 0);
+        // White background, green text for active marker
+        SetColor(15, 10);
         cout << "  <-- Dang danh";
     }
 
     // O
     GotoXY(infoX, infoY + 6);
-    SetColor(9, 0);
+    // Clear the entire line to avoid leftover artifacts
+    SetColor(15, 0);
+    cout << "                              ";
+    GotoXY(infoX, infoY + 6);
+    // White background, blue text for O label
+    SetColor(15, 9);
     cout << "[O] Nguoi choi O (Xanh)";
     if (!turn)
     {
-        SetColor(10, 0);
+        // White background, green text for active marker
+        SetColor(15, 10);
         cout << "  <-- Dang danh";
     }
 

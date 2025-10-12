@@ -83,8 +83,8 @@ Player TestBoard()
 
 void StartGame()
 {
-    DrawChessBoard(BOARD_SIZE);
     ResetData();
+    DrawChessBoard(BOARD_SIZE);
     DrawPlayerInfo(_TURN);
     GotoXY(_X, _Y);
 }
@@ -124,6 +124,7 @@ void LoadGame(const string& filename)
     for (int i = 0; i < BOARD_SIZE; i++)
         for (int j = 0; j < BOARD_SIZE; j++)
             PrintCell(i, j, _A[i][j].c);
+    DrawPlayerInfo(_TURN);
     GotoXY(_X, _Y);
 }
 
